@@ -1,0 +1,37 @@
+name: "mcpdoc — MCP & A2A Doc Generator"
+description: "Generate Markdown API docs from MCP tools/list or A2A agent.json and verify freshness with --check in CI."
+author: "farryq"
+branding:
+  icon: "book-open"
+  color: "blue"
+
+inputs:
+  file:
+    description: "Path to MCP tools/list or A2A agent.json file"
+    required: true
+  out:
+    description: "Path to generated Markdown doc file"
+    required: true
+  check:
+    description: "Verify existing doc matches generated output without writing (true/false)"
+    required: false
+    default: "true"
+  title:
+    description: "Optional document title"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Generate or check MCP docs
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.file }}" --out "${{ inputs.out }}")
+        if [ -n "${{ inputs.title }}" ]; then
+          ARGS+=(--title "${{ inputs.title }}")
+        fi
+        if [ "${{ inputs.check }}" = "true" ]; then
+          ARGS+=(--check)
+        fi
+        npx -y @farryq/mcpdoc "${ARGS[@]}"

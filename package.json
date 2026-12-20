@@ -1,0 +1,60 @@
+{
+  "name": "@farryq/mcpdoc",
+  "version": "0.2.0",
+  "description": "Zero-dependency MCP tools/list & A2A agent.json Markdown doc generator — creates clean API reference docs with parameter tables, badges & --check CI drift detection.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farryq/mcpdoc.git"
+  },
+  "homepage": "https://github.com/farryq/mcpdoc#readme",
+  "bugs": {
+    "type": "git",
+    "url": "https://github.com/farryq/mcpdoc/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "a2a",
+    "docs",
+    "markdown",
+    "generator",
+    "ai-agent",
+    "cli",
+    "ci",
+    "github-action"
+  ],
+  "bin": {
+    "mcpdoc": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsup",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
